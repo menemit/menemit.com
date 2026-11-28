@@ -27,7 +27,6 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
     document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    try { localStorage.setItem("menemit-lang", lang); } catch (e) {}
     setEdition(lang);
   }
 
@@ -87,7 +86,7 @@
   const onScroll = () => bar.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  let saved = null; try { saved = localStorage.getItem("menemit-lang"); } catch (e) {}
+  const saved = null;
   const nav = (navigator.language || "el").slice(0, 2);
   applyLang(saved || (I18N[nav] ? nav : "el"));
 })();
