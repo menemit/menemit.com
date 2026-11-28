@@ -157,5 +157,5 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-.about-one{max-width:760px}
+.about-one>div{max-width:760px}
 .about-one p{color:#cfc6b8;margin-top:20px;font-size:18px}
