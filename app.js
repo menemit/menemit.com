@@ -54,7 +54,7 @@
   // Gallery
   const grid = document.getElementById("grid");
   grid.innerHTML = PHOTOS.map(([n, c], i) =>
-    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img loading="lazy" src="img/ph/${n}-s.jpg" alt="Photo ${n}"></button>`).join("");
+    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="img/ph/${n}-s.jpg" alt="Photo ${n}"></button>`).join("");
   document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
     grid.querySelectorAll(".tile").forEach(tile => tile.hidden = !(b.dataset.f === "all" || tile.dataset.cat === b.dataset.f));
