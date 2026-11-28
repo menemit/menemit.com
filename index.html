@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>menemit · Η τέχνη των πέντε αισθήσεων</title>
+<meta name="description" content="menemit: βιβλία και φωτογραφία. Η τέχνη των πέντε αισθήσεων.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314120f'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23d9a55b' text-anchor='middle'>m</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip</a>
+<header class="topbar" id="top">
+  <a class="brand" href="#top" aria-label="menemit">menemit<span>·</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#books" data-i18n="nav.books">Βιβλία</a>
+    <a href="#photo" data-i18n="nav.photo">Φωτογραφία</a>
+    <a href="#about" data-i18n="nav.about">Η ιδέα</a>
+    <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="el">ΕΛ</button><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="es">ES</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <img class="hero-bg" src="img/ph/IMG_5941.jpg" alt="">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="kicker" data-i18n="hero.kicker">Ιστορίες · Εικόνες · Γεύσεις</p>
+    <h1 data-i18n-html="hero.title">Η τέχνη των<br><em>πέντε αισθήσεων</em></h1>
+    <p class="lead" data-i18n="hero.lead"></p>
+    <div class="cta">
+      <a class="btn primary" href="#books" data-i18n="hero.cta1">Δείτε τα βιβλία</a>
+      <a class="btn ghost" href="#photo" data-i18n="hero.cta2">Η γκαλερί</a>
+    </div>
+  </div>
+  <ol class="senses" aria-hidden="true">
+    <li><b>01</b><span data-i18n="senses.sight"></span></li>
+    <li><b>02</b><span data-i18n="senses.hearing"></span></li>
+    <li><b>03</b><span data-i18n="senses.taste"></span></li>
+    <li><b>04</b><span data-i18n="senses.smell"></span></li>
+    <li><b>05</b><span data-i18n="senses.touch"></span></li>
+  </ol>
+</section>
+
+<section class="section books" id="books">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="books.kicker"></p>
+      <h2 data-i18n="books.title"></h2>
+      <p class="sec-lead" data-i18n="books.lead"></p>
+    </header>
+
+    <article class="book" data-book="amara">
+      <div class="cover-wrap"><img class="cover" src="img/amara-gr.jpg" alt="" width="800" height="1200"></div>
+      <div class="book-body">
+        <p class="series" data-i18n="amara.series"></p>
+        <h3 data-i18n="amara.title"></h3>
+        <p class="meta"><span data-i18n="amara.genre"></span> · Menelaos Mitsakis</p>
+        <p data-i18n="amara.blurb"></p>
+        <p class="note" data-i18n="amara.note"></p>
+        <p class="ed-label" data-i18n="book.editions"></p>
+        <div class="editions" role="tablist"></div>
+        <dl class="specs"></dl>
+        <div class="buy">
+          <span class="btn disabled" data-i18n="book.soon"></span>
+          <span class="store">Amazon KDP</span><span class="store">Apple Books</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="book reverse" data-book="calm">
+      <div class="cover-wrap"><img class="cover" src="img/calm-en.jpg" alt="Calm Under Pressure" width="770" height="1200"></div>
+      <div class="book-body">
+        <p class="series" data-i18n="calm.series"></p>
+        <h3 data-i18n="calm.title"></h3>
+        <p class="meta"><span data-i18n="calm.genre"></span> · Menelaos Mitsakis</p>
+        <p data-i18n="calm.blurb"></p>
+        <p class="note" data-i18n="calm.note"></p>
+        <p class="ed-label" data-i18n="book.editions"></p>
+        <div class="editions static"><span>Ελληνικά</span><span>English</span><span>Deutsch</span><span>Español</span></div>
+        <div class="buy">
+          <a class="btn primary" target="_blank" rel="noopener" href="https://www.amazon.de/s?k=Menelaos+Mitsakis" data-i18n="book.buy.amazon">Amazon</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section photo" id="photo">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="photo.kicker"></p>
+      <h2 data-i18n="photo.title"></h2>
+      <p class="sec-lead" data-i18n="photo.lead"></p>
+    </header>
+    <div class="filters" role="group">
+      <button class="on" data-f="all" data-i18n="photo.all"></button>
+      <button data-f="nature" data-i18n="photo.nature"></button>
+      <button data-f="night" data-i18n="photo.night"></button>
+      <button data-f="light" data-i18n="photo.light"></button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="kicker" data-i18n="about.kicker"></p>
+      <h2 data-i18n="about.title"></h2>
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+    </div>
+    <ol class="sense-list">
+      <li data-i18n="about.s1"></li><li data-i18n="about.s2"></li><li data-i18n="about.s3"></li><li data-i18n="about.s4"></li><li data-i18n="about.s5"></li>
+    </ol>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap news-inner">
+    <div>
+      <h2 data-i18n="news.title"></h2>
+      <p data-i18n="news.lead"></p>
+    </div>
+    <form class="news-form" id="newsForm">
+      <input type="email" required data-i18n-ph="news.ph" aria-label="Email">
+      <button class="btn primary" data-i18n="news.btn"></button>
+      <p class="ok" hidden data-i18n="news.ok"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker" data-i18n="contact.kicker"></p>
+      <h2 data-i18n="contact.title"></h2>
+      <p data-i18n="contact.lead"></p>
+    </div>
+    <form id="contactForm" class="cform">
+      <label><span data-i18n="contact.name"></span><input required name="name"></label>
+      <label><span data-i18n="contact.email"></span><input required type="email" name="email"></label>
+      <label class="full"><span data-i18n="contact.msg"></span><textarea required rows="5" name="msg"></textarea></label>
+      <button class="btn primary" data-i18n="contact.send"></button>
+      <p class="ok" hidden data-i18n="contact.ok"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <span class="brand">menemit<span>·</span></span>
+    <span>© 2026 menemit. <span data-i18n="footer.rights"></span></span>
+    <span class="links"><a href="impressum.html" data-i18n="footer.imprint">Impressum</a><a href="impressum.html#datenschutz" data-i18n="footer.privacy">Datenschutz</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true">
+  <button class="lb-close" data-i18n-aria="lb.close">×</button>
+  <button class="lb-prev" data-i18n-aria="lb.prev">‹</button>
+  <img alt="">
+  <button class="lb-next" data-i18n-aria="lb.next">›</button>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

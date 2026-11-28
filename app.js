@@ -1,0 +1,93 @@
+(function () {
+  const PHOTOS = [
+    ["IMG_5941", "night"], ["IMG_5062", "nature"], ["IMG_4857", "night"], ["IMG_5572", "nature"],
+    ["IMG_6055", "light"], ["IMG_5314", "night"], ["IMG_5117", "nature"], ["IMG_5827", "light"],
+    ["IMG_5269", "nature"], ["IMG_5875", "night"], ["IMG_5568", "nature"], ["IMG_5687", "nature"]
+  ];
+  const AMARA = {
+    el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 338, isbn: "—" },
+    en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9" },
+    de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "—" },
+    es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "—" }
+  };
+  const SPEC = {
+    el: ["Έκδοση", "Σελίδες", "Μορφή"], en: ["Edition", "Pages", "Format"],
+    de: ["Ausgabe", "Seiten", "Format"], es: ["Edición", "Páginas", "Formato"]
+  };
+  let lang = "el", edition = "el";
+
+  const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.el[k] || "";
+
+  function applyLang(l) {
+    lang = I18N[l] ? l : "el";
+    document.documentElement.lang = lang;
+    document.title = t("meta.title");
+    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+    document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+    document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    try { localStorage.setItem("menemit-lang", lang); } catch (e) {}
+    setEdition(lang);
+  }
+
+  function setEdition(e) {
+    edition = e;
+    const book = document.querySelector('[data-book="amara"]');
+    const d = AMARA[e];
+    const img = book.querySelector(".cover");
+    img.src = d.img; img.alt = d.title;
+    book.querySelector(".editions").innerHTML = Object.entries(AMARA).map(([k, v]) =>
+      `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
+    const s = SPEC[lang];
+    book.querySelector(".specs").innerHTML =
+      `<div><dt>${s[0]}</dt><dd>${d.label}</dd></div><div><dt>${s[1]}</dt><dd>${d.pages}</dd></div>` +
+      `<div><dt>${s[2]}</dt><dd>Paperback 6×9″ · eBook</dd></div>` +
+      (d.isbn !== "—" ? `<div><dt>ISBN</dt><dd>${d.isbn}</dd></div>` : "");
+  }
+
+  document.addEventListener("click", (ev) => {
+    const lb = ev.target.closest(".langs button"); if (lb) applyLang(lb.dataset.lang);
+    const eb = ev.target.closest("[data-ed]"); if (eb) setEdition(eb.dataset.ed);
+  });
+
+  // Gallery
+  const grid = document.getElementById("grid");
+  grid.innerHTML = PHOTOS.map(([n, c], i) =>
+    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img loading="lazy" src="img/ph/${n}-s.jpg" alt="Photo ${n}"></button>`).join("");
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
+    grid.querySelectorAll(".tile").forEach(tile => tile.hidden = !(b.dataset.f === "all" || tile.dataset.cat === b.dataset.f));
+  }));
+
+  const box = document.getElementById("lb"), bimg = box.querySelector("img");
+  let cur = 0;
+  const visible = () => [...grid.querySelectorAll(".tile:not([hidden])")].map(x => +x.dataset.i);
+  const show = (i) => { cur = i; bimg.src = `img/ph/${PHOTOS[i][0]}.jpg`; box.hidden = false; document.body.style.overflow = "hidden"; };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  const step = (d) => { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
+  grid.addEventListener("click", e => { const tl = e.target.closest(".tile"); if (tl) show(+tl.dataset.i); });
+  box.querySelector(".lb-close").onclick = close;
+  box.querySelector(".lb-prev").onclick = () => step(-1);
+  box.querySelector(".lb-next").onclick = () => step(1);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  document.addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
+  });
+
+  // Forms (prototype)
+  ["newsForm", "contactForm"].forEach(id => {
+    const f = document.getElementById(id);
+    f.addEventListener("submit", e => { e.preventDefault(); f.querySelector(".ok").hidden = false; f.reset(); });
+  });
+
+  // Topbar state
+  const bar = document.querySelector(".topbar");
+  const onScroll = () => bar.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  let saved = null; try { saved = localStorage.getItem("menemit-lang"); } catch (e) {}
+  const nav = (navigator.language || "el").slice(0, 2);
+  applyLang(saved || (I18N[nav] ? nav : "el"));
+})();
