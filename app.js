@@ -10,11 +10,18 @@
     de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "—" },
     es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "—" }
   };
+  const CALM = {
+    el: { img: "img/calm-gr.jpg", label: "Ελληνικά", title: "Ήρεμος υπό Πίεση", pages: 70, isbn: "—" },
+    en: { img: "img/calm-en.jpg", label: "English", title: "Calm Under Pressure", pages: 78, isbn: "—" },
+    de: { img: "img/calm-de.jpg", label: "Deutsch", title: "Ruhe unter Druck", pages: 72, isbn: "—" },
+    es: { img: "img/calm-es.jpg", label: "Español", title: "Calma bajo presión", pages: 68, isbn: "—" }
+  };
+  const BOOKS = { amara: AMARA, calm: CALM };
   const SPEC = {
     el: ["Έκδοση", "Σελίδες", "Μορφή"], en: ["Edition", "Pages", "Format"],
     de: ["Ausgabe", "Seiten", "Format"], es: ["Edición", "Páginas", "Formato"]
   };
-  let lang = "el", edition = "el";
+  let lang = "el";
 
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.el[k] || "";
 
@@ -27,16 +34,16 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
     document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    setEdition(lang);
+    Object.keys(BOOKS).forEach(b => setEdition(b, lang));
   }
 
-  function setEdition(e) {
-    edition = e;
-    const book = document.querySelector('[data-book="amara"]');
-    const d = AMARA[e];
+  function setEdition(b, e) {
+    const data = BOOKS[b], book = document.querySelector(`[data-book="${b}"]`);
+    if (!data || !book) return;
+    const d = data[e] || data.el;
     const img = book.querySelector(".cover");
     img.src = d.img; img.alt = d.title;
-    book.querySelector(".editions").innerHTML = Object.entries(AMARA).map(([k, v]) =>
+    book.querySelector(".editions").innerHTML = Object.entries(data).map(([k, v]) =>
       `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
     const s = SPEC[lang];
     book.querySelector(".specs").innerHTML =
@@ -47,7 +54,7 @@
 
   document.addEventListener("click", (ev) => {
     const lb = ev.target.closest(".langs button"); if (lb) applyLang(lb.dataset.lang);
-    const eb = ev.target.closest("[data-ed]"); if (eb) setEdition(eb.dataset.ed);
+    const eb = ev.target.closest("[data-ed]"); if (eb) setEdition(eb.closest("[data-book]").dataset.book, eb.dataset.ed);
   });
 
   // Gallery
