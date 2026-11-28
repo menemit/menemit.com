@@ -159,3 +159,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 
 .about-one>div{max-width:760px}
 .about-one p{color:#cfc6b8;margin-top:20px;font-size:18px}
+.mail a{font-family:var(--serif);font-size:22px;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(232,191,128,.4)}
+.mail a:hover{border-color:var(--gold2)}
+.legal a{color:var(--gold2)}
