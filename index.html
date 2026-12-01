@@ -112,35 +112,19 @@
   </div>
 </section>
 
-<section class="news">
-  <div class="wrap news-inner">
-    <div>
-      <h2 data-i18n="news.title"></h2>
-      <p data-i18n="news.lead"></p>
-    </div>
-    <form class="news-form" id="newsForm">
-      <input type="email" required data-i18n-ph="news.ph" aria-label="Email">
-      <button class="btn primary" data-i18n="news.btn"></button>
-      <p class="ok" hidden data-i18n="news.ok"></p>
-    </form>
-  </div>
-</section>
-
 <section class="section contact" id="contact">
   <div class="wrap contact-grid">
     <div>
       <p class="kicker" data-i18n="contact.kicker"></p>
       <h2 data-i18n="contact.title"></h2>
       <p data-i18n="contact.lead"></p>
-      <p class="mail"><a href="mailto:menemit@gmail.com">menemit@gmail.com</a></p>
     </div>
-    <form id="contactForm" class="cform">
-      <label><span data-i18n="contact.name"></span><input required name="name"></label>
-      <label><span data-i18n="contact.email"></span><input required type="email" name="email"></label>
-      <label class="full"><span data-i18n="contact.msg"></span><textarea required rows="5" name="msg"></textarea></label>
-      <button class="btn primary" data-i18n="contact.send"></button>
-      <p class="ok" hidden data-i18n="contact.ok"></p>
-    </form>
+    <div class="mail-card">
+      <p class="mail-label" data-i18n="contact.cardlabel"></p>
+      <p class="mail"><a href="mailto:menemit@gmail.com">menemit@gmail.com</a></p>
+      <a class="btn primary" href="mailto:menemit@gmail.com?subject=menemit" data-i18n="contact.send"></a>
+      <p class="mail-note" data-i18n="contact.note"></p>
+    </div>
   </div>
 </section>
 </main>

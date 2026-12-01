@@ -82,12 +82,6 @@
     if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
   });
 
-  // Forms (prototype)
-  ["newsForm", "contactForm"].forEach(id => {
-    const f = document.getElementById(id);
-    f.addEventListener("submit", e => { e.preventDefault(); f.querySelector(".ok").hidden = false; f.reset(); });
-  });
-
   // Topbar state
   const bar = document.querySelector(".topbar");
   const onScroll = () => bar.classList.toggle("solid", scrollY > 40);

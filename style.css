@@ -96,13 +96,6 @@ h2{font:400 clamp(34px,4.2vw,56px)/1.1 var(--serif)}
 .sense-list li{counter-increment:s;padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:21px;display:flex;gap:20px}
 .sense-list li::before{content:"0" counter(s);color:var(--gold);font-size:14px;padding-top:6px}
 
-/* newsletter */
-.news{padding:80px 0;background:linear-gradient(120deg,#2a2016,#14120f)}
-.news-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.news h2{font-size:clamp(28px,3vw,40px)}
-.news p{color:var(--muted);margin-top:10px}
-.news-form{display:flex;flex-wrap:wrap;gap:10px}
-.news-form input{flex:1;min-width:200px}
 input,textarea{font:inherit;color:var(--ink);background:#0f0d0b;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;width:100%}
 input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .ok{width:100%;color:var(--gold2)!important;font-size:15px}
@@ -110,10 +103,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px}
 .contact-grid>div p{color:var(--muted);margin-top:16px}
-.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cform label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.cform .full{grid-column:1/-1}
-.cform .btn{justify-self:start}
+.mail-card{align-self:center;border:1px solid rgba(217,165,91,.3);border-radius:6px;padding:40px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.mail-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.mail-note{font-size:14px;color:var(--muted)}
 
 /* footer */
 .footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--muted)}
@@ -151,9 +143,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
   .book,.book.reverse{grid-template-columns:1fr;gap:32px}
   .book.reverse .cover-wrap{order:0}
   .cover-wrap{max-width:300px}
-  .about-grid,.news-inner,.contact-grid{grid-template-columns:1fr;gap:40px}
-  .cform{grid-template-columns:1fr}
-  .lightbox{padding:50px 8px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .lightbox{padding:50px 8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
