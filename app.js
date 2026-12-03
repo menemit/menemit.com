@@ -7,13 +7,13 @@
   const AMARA = {
     el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 338, isbn: "—" },
     en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9" },
-    de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "—" },
+    de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "979-8-14651-099-6" },
     es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "—" }
   };
   const CALM = {
     el: { img: "img/calm-gr.jpg", label: "Ελληνικά", title: "Ήρεμος υπό Πίεση", pages: 70, isbn: "—" },
     en: { img: "img/calm-en.jpg", label: "English", title: "Calm Under Pressure", pages: 78, isbn: "—" },
-    de: { img: "img/calm-de.jpg", label: "Deutsch", title: "Ruhe unter Druck", pages: 72, isbn: "—" },
+    de: { img: "img/calm-de.jpg", label: "Deutsch", title: "Ruhe unter Druck", pages: 72, isbn: "—", amazon: "https://www.amazon.de/dp/B0HQFWLBZM" },
     es: { img: "img/calm-es.jpg", label: "Español", title: "Calma bajo presión", pages: 68, isbn: "—" }
   };
   const BOOKS = { amara: AMARA, calm: CALM };
@@ -50,6 +50,9 @@
       `<div><dt>${s[0]}</dt><dd>${d.label}</dd></div><div><dt>${s[1]}</dt><dd>${d.pages}</dd></div>` +
       `<div><dt>${s[2]}</dt><dd>Paperback 6×9″ · eBook</dd></div>` +
       (d.isbn !== "—" ? `<div><dt>ISBN</dt><dd>${d.isbn}</dd></div>` : "");
+    const links = [d.amazon && `<a class="btn primary" target="_blank" rel="noopener" href="${d.amazon}">${t("book.buy.amazon")}</a>`,
+      d.apple && `<a class="btn" target="_blank" rel="noopener" href="${d.apple}">${t("book.buy.apple")}</a>`].filter(Boolean);
+    book.querySelector(".buy").innerHTML = links.length ? links.join("") : `<span class="btn disabled">${t("book.soon")}</span>`;
   }
 
   document.addEventListener("click", (ev) => {
