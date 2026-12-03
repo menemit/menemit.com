@@ -6,15 +6,15 @@
   ];
   const AMARA = {
     el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 338, isbn: "—" },
-    en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9" },
-    de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "979-8-14651-099-6" },
+    en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9", amazon: "https://www.amazon.de/dp/B0HQGD93S8" },
+    de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "979-8-14651-099-6", amazon: "https://www.amazon.de/dp/B0HQNLBHKX" },
     es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "—" }
   };
   const CALM = {
     el: { img: "img/calm-gr.jpg", label: "Ελληνικά", title: "Ήρεμος υπό Πίεση", pages: 70, isbn: "—" },
-    en: { img: "img/calm-en.jpg", label: "English", title: "Calm Under Pressure", pages: 78, isbn: "—" },
+    en: { img: "img/calm-en.jpg", label: "English", title: "Calm Under Pressure", pages: 78, isbn: "—", amazon: "https://www.amazon.de/dp/B0HQYCW56Q" },
     de: { img: "img/calm-de.jpg", label: "Deutsch", title: "Ruhe unter Druck", pages: 72, isbn: "—", amazon: "https://www.amazon.de/dp/B0HQFWLBZM" },
-    es: { img: "img/calm-es.jpg", label: "Español", title: "Calma bajo presión", pages: 68, isbn: "—" }
+    es: { img: "img/calm-es.jpg", label: "Español", title: "Calma bajo presión", pages: 68, isbn: "—", amazon: "https://www.amazon.de/dp/B0HQFGXNKZ" }
   };
   const BOOKS = { amara: AMARA, calm: CALM };
   const SPEC = {
