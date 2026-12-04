@@ -23,18 +23,18 @@
     de: ["Ausgabe", "Seiten", "Format"], es: ["Edición", "Páginas", "Formato"]
   };
   let lang = "el";
+  const BASE = document.documentElement.dataset.base || "";
+  lang = document.documentElement.lang || "el";
 
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.el[k] || "";
 
   function applyLang(l) {
     lang = I18N[l] ? l : "el";
     document.documentElement.lang = lang;
-    document.title = t("meta.title");
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
     document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
     document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
     document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-    document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     Object.keys(BOOKS).forEach(b => setEdition(b, lang));
   }
 
@@ -43,7 +43,7 @@
     if (!data || !book) return;
     const d = data[e] || data.el;
     const img = book.querySelector(".cover");
-    img.src = d.img; img.alt = d.title;
+    img.src = BASE + d.img; img.alt = d.title;
     const au = book.querySelector(".author"); if (au) au.textContent = e === "el" ? "Μενέλαος Μητσάκης" : "Menelaos Mitsakis";
     book.querySelector(".editions").innerHTML = Object.entries(data).map(([k, v]) =>
       `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
@@ -60,14 +60,14 @@
   }
 
   document.addEventListener("click", (ev) => {
-    const lb = ev.target.closest(".langs button"); if (lb) applyLang(lb.dataset.lang);
+    const lb = ev.target.closest(".langs a"); if (lb) { try { localStorage.setItem("menemit-lang", lb.dataset.lang); } catch (_) {} }
     const eb = ev.target.closest("[data-ed]"); if (eb) setEdition(eb.closest("[data-book]").dataset.book, eb.dataset.ed);
   });
 
   // Gallery
   const grid = document.getElementById("grid");
   grid.innerHTML = PHOTOS.map(([n, c], i) =>
-    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="img/ph/${n}-s.jpg" alt="Photo ${n}"></button>`).join("");
+    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("photo.kicker")} · ${t("photo." + c)} · Menelaos Mitsakis"></button>`).join("");
   document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
     grid.querySelectorAll(".tile").forEach(tile => tile.hidden = !(b.dataset.f === "all" || tile.dataset.cat === b.dataset.f));
@@ -76,7 +76,7 @@
   const box = document.getElementById("lb"), bimg = box.querySelector("img");
   let cur = 0;
   const visible = () => [...grid.querySelectorAll(".tile:not([hidden])")].map(x => +x.dataset.i);
-  const show = (i) => { cur = i; bimg.src = `img/ph/${PHOTOS[i][0]}.jpg`; box.hidden = false; document.body.style.overflow = "hidden"; };
+  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; box.hidden = false; document.body.style.overflow = "hidden"; };
   const close = () => { box.hidden = true; document.body.style.overflow = ""; };
   const step = (d) => { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
   grid.addEventListener("click", e => { const tl = e.target.closest(".tile"); if (tl) show(+tl.dataset.i); });
@@ -94,7 +94,13 @@
   const onScroll = () => bar.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  const saved = null;
-  const nav = (navigator.language || "el").slice(0, 2);
-  applyLang(saved || (I18N[nav] ? nav : "el"));
+  const pageLang = document.documentElement.lang || "el";
+  // First visit to the Greek home page: send visitors to their browser language (not search bots)
+  if (pageLang === "el" && !/bot|crawl|spider|slurp|google|bing|facebook|preview/i.test(navigator.userAgent)) {
+    let saved = null; try { saved = localStorage.getItem("menemit-lang"); } catch (_) {}
+    const nav = (navigator.language || "el").slice(0, 2);
+    const go = saved || nav;
+    if (go !== "el" && ["en", "de", "es"].includes(go) && !location.hash) { location.replace(go + "/"); return; }
+  }
+  applyLang(pageLang);
 })();

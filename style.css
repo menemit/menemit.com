@@ -23,8 +23,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav a{text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.85}
 .nav a:hover{opacity:1;color:var(--gold2)}
 .langs{display:flex;border:1px solid rgba(236,230,220,.25);border-radius:999px;overflow:hidden}
-.langs button{font-size:12px;letter-spacing:.08em;padding:6px 11px;font-weight:500}
-.langs button[aria-pressed="true"]{background:var(--gold);color:#17130d}
+.langs a{display:block;text-decoration:none;color:inherit;font-size:12px;letter-spacing:.08em;padding:6px 11px;font-weight:500}
+.langs a[aria-current="page"]{background:var(--gold);color:#17130d}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
