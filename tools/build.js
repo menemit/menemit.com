@@ -122,7 +122,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
   // Language links
   for (const l of LANGS) {
     const href = up + DIR[l] || "./";
-    html = html.replace(`{{HREF_${l}}}`, href === "" ? "./" : href);
+    html = html.replace(`{{HREF_${l}}}`, (href === "" ? "./" : href) + (l === "el" ? "?lang=el" : ""));
   }
   html = html.replace(`data-lang="${lang}" hreflang="${lang}"`, `data-lang="${lang}" hreflang="${lang}" aria-current="page"`);
   // Relative asset paths for sub-folders

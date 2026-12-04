@@ -60,7 +60,6 @@
   }
 
   document.addEventListener("click", (ev) => {
-    const lb = ev.target.closest(".langs a"); if (lb) { try { localStorage.setItem("menemit-lang", lb.dataset.lang); } catch (_) {} }
     const eb = ev.target.closest("[data-ed]"); if (eb) setEdition(eb.closest("[data-book]").dataset.book, eb.dataset.ed);
   });
 
@@ -97,9 +96,9 @@
   const pageLang = document.documentElement.lang || "el";
   // First visit to the Greek home page: send visitors to their browser language (not search bots)
   if (pageLang === "el" && !/bot|crawl|spider|slurp|google|bing|facebook|preview/i.test(navigator.userAgent)) {
-    let saved = null; try { saved = localStorage.getItem("menemit-lang"); } catch (_) {}
-    const nav = (navigator.language || "el").slice(0, 2);
-    const go = saved || nav;
+    const internal = document.referrer && new URL(document.referrer).host === location.host;
+    const stay = internal || /[?&]lang=el\b/.test(location.search);
+    const go = stay ? "el" : (navigator.language || "el").slice(0, 2);
     if (go !== "el" && ["en", "de", "es"].includes(go) && !location.hash) { location.replace(go + "/"); return; }
   }
   applyLang(pageLang);
