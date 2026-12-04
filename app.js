@@ -5,7 +5,7 @@
     ["IMG_5269", "nature"], ["IMG_5875", "night"], ["IMG_5568", "nature"], ["IMG_5687", "nature"]
   ];
   const AMARA = {
-    el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 342, isbn: "—", apple: "https://books.apple.com/book/id6841710032" },
+    el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 350, isbn: "—", apple: "https://books.apple.com/book/id6841710032" },
     en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9", asin: "B0HQGD93S8" },
     de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "979-8-14651-099-6", asin: "B0HQNLBHKX" },
     es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "—" }
