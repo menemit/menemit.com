@@ -44,7 +44,7 @@
     const d = data[e] || data.el;
     const img = book.querySelector(".cover");
     img.src = BASE + d.img; img.alt = d.title;
-    const au = book.querySelector(".author"); if (au) au.textContent = e === "el" ? "Μενέλαος Μητσάκης" : "Menelaos Mitsakis";
+    const au = book.querySelector(".author"); if (au) au.textContent = (e === "el" ? "Μενέλαος Μητσάκης" : "Menelaos Mitsakis") + " · menemit";
     book.querySelector(".editions").innerHTML = Object.entries(data).map(([k, v]) =>
       `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
     const s = SPEC[lang];
@@ -66,7 +66,7 @@
   // Gallery
   const grid = document.getElementById("grid");
   grid.innerHTML = PHOTOS.map(([n, c], i) =>
-    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("photo.kicker")} · ${t("photo." + c)} · Menelaos Mitsakis"></button>`).join("");
+    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("photo.kicker")} · ${t("photo." + c)} · menemit"></button>`).join("");
   document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
     grid.querySelectorAll(".tile").forEach(tile => tile.hidden = !(b.dataset.f === "all" || tile.dataset.cat === b.dataset.f));

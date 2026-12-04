@@ -11,18 +11,19 @@ const LANGS = ["el", "en", "de", "es"];
 const DIR = { el: "", en: "en/", de: "de/", es: "es/" };
 const LOCALE = { el: "el_GR", en: "en_US", de: "de_DE", es: "es_ES" };
 const AUTHOR = { el: "Μενέλαος Μητσάκης", en: "Menelaos Mitsakis", de: "Menelaos Mitsakis", es: "Menelaos Mitsakis" };
+const BYLINE = l => `${AUTHOR[l]} · menemit`;
 
 const DESC = {
-  el: "Βιβλία και φωτογραφία του Μενέλαου Μητσάκη (Menelaos Mitsakis): το cozy μυστήριο «Ποιος σκότωσε το πανηγύρι;» και ο πρακτικός οδηγός «Ήρεμος υπό Πίεση», σε ελληνικά, αγγλικά, γερμανικά και ισπανικά.",
-  en: "Books and photography by Menelaos Mitsakis: the cozy mystery “Who Killed the Festival?” and the practical guide “Calm Under Pressure”, in Greek, English, German and Spanish.",
-  de: "Bücher und Fotografie von Menelaos Mitsakis: der Cozy-Krimi „Wer hat das Fest auf dem Gewissen?“ und der Ratgeber „Ruhe unter Druck“ – auf Griechisch, Englisch, Deutsch und Spanisch.",
-  es: "Libros y fotografía de Menelaos Mitsakis: el misterio acogedor «¿Quién mató la fiesta?» y la guía práctica «Calma bajo presión», en griego, inglés, alemán y español."
+  el: "menemit: βιβλία και φωτογραφία του Μενέλαου Μητσάκη (Menelaos Mitsakis): το cozy μυστήριο «Ποιος σκότωσε το πανηγύρι;» και ο πρακτικός οδηγός «Ήρεμος υπό Πίεση», σε ελληνικά, αγγλικά, γερμανικά και ισπανικά.",
+  en: "menemit: books and photography by Menelaos Mitsakis: the cozy mystery “Who Killed the Festival?” and the practical guide “Calm Under Pressure”, in Greek, English, German and Spanish.",
+  de: "menemit: Bücher und Fotografie von Menelaos Mitsakis: der Cozy-Krimi „Wer hat das Fest auf dem Gewissen?“ und der Ratgeber „Ruhe unter Druck“ – auf Griechisch, Englisch, Deutsch und Spanisch.",
+  es: "menemit: libros y fotografía de Menelaos Mitsakis: el misterio acogedor «¿Quién mató la fiesta?» y la guía práctica «Calma bajo presión», en griego, inglés, alemán y español."
 };
 const TITLE = {
-  el: "Μενέλαος Μητσάκης · Βιβλία & φωτογραφία | menemit",
-  en: "Menelaos Mitsakis · Books & photography | menemit",
-  de: "Menelaos Mitsakis · Bücher & Fotografie | menemit",
-  es: "Menelaos Mitsakis · Libros y fotografía | menemit"
+  el: "menemit · Μενέλαος Μητσάκης · Βιβλία & φωτογραφία",
+  en: "menemit · Menelaos Mitsakis · Books & photography",
+  de: "menemit · Menelaos Mitsakis · Bücher & Fotografie",
+  es: "menemit · Menelaos Mitsakis · Libros y fotografía"
 };
 
 const BOOKS = [
@@ -50,7 +51,7 @@ function jsonld(lang) {
   const author = { "@id": SITE + "#author" };
   const graph = [
     { "@type": "WebSite", "@id": SITE + "#site", url: SITE, name: "menemit", alternateName: I18N.el["meta.title"], inLanguage: LANGS },
-    { "@type": "Person", "@id": SITE + "#author", name: "Menelaos Mitsakis", alternateName: "Μενέλαος Μητσάκης", url: SITE,
+    { "@type": "Person", "@id": SITE + "#author", name: "Menelaos Mitsakis", alternateName: ["menemit", "Μενέλαος Μητσάκης"], url: SITE,
       email: "mailto:menemit@gmail.com", jobTitle: "Author & photographer",
       sameAs: ["https://www.amazon.de/-/en/Menelaos-Mitsakis/e/B0HR27TZ4B"] }
   ];
@@ -84,7 +85,7 @@ for (const lang of LANGS) {
     `\n<link rel="alternate" hreflang="x-default" href="${SITE}">`;
   const head = `<title>${esc(TITLE[lang])}</title>
 <meta name="description" content="${esc(DESC[lang])}">
-<meta name="author" content="${AUTHOR[lang]}">
+<meta name="author" content="${AUTHOR[lang]} (menemit)">
 <link rel="canonical" href="${url}">
 ${alts}
 <meta property="og:type" content="website">
@@ -118,7 +119,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
     const re = new RegExp(`(<article[^>]*data-book="${b.id}"[\\s\\S]*?<img class="cover" src=")[^"]*(" alt=")[^"]*(")`);
     html = html.replace(re, `$1${e.img}$2${esc(e.title)} – ${AUTHOR[lang]}$3`);
   }
-  html = html.replace(/<span class="author">[^<]*<\/span>/g, `<span class="author">${AUTHOR[lang]}</span>`);
+  html = html.replace(/<span class="author">[^<]*<\/span>/g, `<span class="author">${BYLINE(lang)}</span>`);
   // Language links
   for (const l of LANGS) {
     const href = up + DIR[l] || "./";
