@@ -11,7 +11,7 @@
     es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "979-8-14881-140-4" }
   };
   const CALM = {
-    el: { img: "img/calm-gr.jpg", label: "Ελληνικά", title: "Ήρεμος υπό Πίεση", pages: 70, isbn: "—" },
+    el: { img: "img/calm-gr.jpg", label: "Ελληνικά", title: "Ήρεμος υπό Πίεση", pages: 70, isbn: "—", apple: "https://books.apple.com/book/id6843169562" },
     en: { img: "img/calm-en.jpg", label: "English", title: "Calm Under Pressure", pages: 78, isbn: "—", asin: "B0HQYCW56Q" },
     de: { img: "img/calm-de.jpg", label: "Deutsch", title: "Ruhe unter Druck", pages: 72, isbn: "—", asin: "B0HQFWLBZM" },
     es: { img: "img/calm-es.jpg", label: "Español", title: "Calma bajo presión", pages: 68, isbn: "—", asin: "B0HQFGXNKZ" }
