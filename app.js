@@ -99,7 +99,7 @@
     const internal = document.referrer && new URL(document.referrer).host === location.host;
     const stay = internal || /[?&]lang=el\b/.test(location.search);
     const go = stay ? "el" : (navigator.language || "el").slice(0, 2);
-    if (go !== "el" && ["en", "de", "es"].includes(go) && !location.hash) { location.replace(go + "/"); return; }
+    if (go !== "el" && ["en", "de", "es"].includes(go) && !location.hash) { location.replace(go + "/index.html"); return; }
   }
   applyLang(pageLang);
 })();
