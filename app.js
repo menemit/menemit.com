@@ -5,7 +5,7 @@
     ["IMG_5269", "nature"], ["IMG_5875", "night"], ["IMG_5568", "nature"], ["IMG_5687", "nature"]
   ];
   const AMARA = {
-    el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 338, isbn: "—" },
+    el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 342, isbn: "—" },
     en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9", asin: "B0HQGD93S8" },
     de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "979-8-14651-099-6", asin: "B0HQNLBHKX" },
     es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "—" }
@@ -44,6 +44,7 @@
     const d = data[e] || data.el;
     const img = book.querySelector(".cover");
     img.src = d.img; img.alt = d.title;
+    const au = book.querySelector(".author"); if (au) au.textContent = e === "el" ? "Μενέλαος Μητσάκης" : "Menelaos Mitsakis";
     book.querySelector(".editions").innerHTML = Object.entries(data).map(([k, v]) =>
       `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
     const s = SPEC[lang];
