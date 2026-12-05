@@ -35,16 +35,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314120f'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23d9a55b' text-anchor='middle'>m</text></svg>">
 </head>
 <body>
-<a class="skip" href="#main">Skip</a>
+<a class="skip" href="#main" data-i18n="a11y.skip">Μετάβαση στο περιεχόμενο</a>
 <header class="topbar" id="top">
   <a class="brand" href="#top" aria-label="menemit">menemit<span>·</span></a>
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" data-i18n-aria="a11y.nav" aria-label="Κύριο μενού">
     <a href="#books" data-i18n="nav.books">Βιβλία</a>
     <a href="#photo" data-i18n="nav.photo">Φωτογραφία</a>
     <a href="#about" data-i18n="nav.about">Η ιδέα</a>
     <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
   </nav>
-  <div class="langs" role="group" aria-label="Language">
+  <div class="langs" role="group" data-i18n-aria="a11y.langs" aria-label="Γλώσσα">
     <a data-lang="el" hreflang="el" aria-current="page" href="index.html?lang=el">ΕΛ</a><a data-lang="en" hreflang="en" href="en/index.html">EN</a><a data-lang="de" hreflang="de" href="de/index.html">DE</a><a data-lang="es" hreflang="es" href="es/index.html">ES</a>
   </div>
 </header>
@@ -111,7 +111,7 @@
       <h2 data-i18n="photo.title">Το φως μιας στιγμής</h2>
       <p class="sec-lead" data-i18n="photo.lead">Φύση, πόλη τη νύχτα και ουρανοί από τη Ρηνανία. Πατήστε σε μια φωτογραφία για να τη δείτε σε πλήρη οθόνη.</p>
     </header>
-    <div class="filters" role="group">
+    <div class="filters" role="group" data-i18n-aria="a11y.filters" aria-label="Φίλτρα φωτογραφιών">
       <button class="on" data-f="all" data-i18n="photo.all">Όλες</button>
       <button data-f="nature" data-i18n="photo.nature">Φύση</button>
       <button data-f="night" data-i18n="photo.night">Νύχτα &amp; Πόλη</button>
@@ -159,7 +159,7 @@
   </div>
 </footer>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true">
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" data-i18n-aria="photo.kicker" aria-label="Φωτογραφία">
   <button class="lb-close" data-i18n-aria="lb.close" aria-label="Κλείσιμο">×</button>
   <button class="lb-prev" data-i18n-aria="lb.prev" aria-label="Προηγούμενη">‹</button>
   <img alt="">

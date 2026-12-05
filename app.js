@@ -73,10 +73,10 @@
   }));
 
   const box = document.getElementById("lb"), bimg = box.querySelector("img");
-  let cur = 0;
+  let cur = 0, opener = null;
   const visible = () => [...grid.querySelectorAll(".tile:not([hidden])")].map(x => +x.dataset.i);
-  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; bimg.alt = t("ph." + PHOTOS[i][0]); box.hidden = false; document.body.style.overflow = "hidden"; };
-  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; bimg.alt = t("ph." + PHOTOS[i][0]); if (box.hidden) opener = document.activeElement; box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; if (opener && opener.focus) opener.focus(); };
   const step = (d) => { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
   grid.addEventListener("click", e => { const tl = e.target.closest(".tile"); if (tl) show(+tl.dataset.i); });
   box.querySelector(".lb-close").onclick = close;
@@ -85,6 +85,7 @@
   box.addEventListener("click", e => { if (e.target === box) close(); });
   document.addEventListener("keydown", e => {
     if (box.hidden) return;
+    if (e.key === "Tab") { const f = [...box.querySelectorAll("button")]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
     if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
   });
 

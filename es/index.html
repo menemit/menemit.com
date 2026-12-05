@@ -35,16 +35,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314120f'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23d9a55b' text-anchor='middle'>m</text></svg>">
 </head>
 <body>
-<a class="skip" href="#main">Skip</a>
+<a class="skip" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
 <header class="topbar" id="top">
   <a class="brand" href="#top" aria-label="menemit">menemit<span>·</span></a>
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" data-i18n-aria="a11y.nav" aria-label="Menú principal">
     <a href="#books" data-i18n="nav.books">Libros</a>
     <a href="#photo" data-i18n="nav.photo">Fotografía</a>
     <a href="#about" data-i18n="nav.about">La idea</a>
     <a href="#contact" data-i18n="nav.contact">Contacto</a>
   </nav>
-  <div class="langs" role="group" aria-label="Language">
+  <div class="langs" role="group" data-i18n-aria="a11y.langs" aria-label="Idioma">
     <a data-lang="el" hreflang="el" href="../index.html?lang=el">ΕΛ</a><a data-lang="en" hreflang="en" href="../en/index.html">EN</a><a data-lang="de" hreflang="de" href="../de/index.html">DE</a><a data-lang="es" hreflang="es" aria-current="page" href="../es/index.html">ES</a>
   </div>
 </header>
@@ -111,7 +111,7 @@
       <h2 data-i18n="photo.title">La luz de un instante</h2>
       <p class="sec-lead" data-i18n="photo.lead">Naturaleza, la ciudad de noche y cielos de Renania. Toque una fotografía para verla a pantalla completa.</p>
     </header>
-    <div class="filters" role="group">
+    <div class="filters" role="group" data-i18n-aria="a11y.filters" aria-label="Filtros de fotos">
       <button class="on" data-f="all" data-i18n="photo.all">Todas</button>
       <button data-f="nature" data-i18n="photo.nature">Naturaleza</button>
       <button data-f="night" data-i18n="photo.night">Noche y ciudad</button>
@@ -159,7 +159,7 @@
   </div>
 </footer>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true">
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" data-i18n-aria="photo.kicker" aria-label="Fotografía">
   <button class="lb-close" data-i18n-aria="lb.close" aria-label="Cerrar">×</button>
   <button class="lb-prev" data-i18n-aria="lb.prev" aria-label="Anterior">‹</button>
   <img alt="">
