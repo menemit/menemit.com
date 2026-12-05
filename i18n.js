@@ -37,7 +37,20 @@ window.I18N = {
     "contact.lead": "Για αναγνώστες, βιβλιοπωλεία, συνεργασίες ή χρήση φωτογραφιών.",
     "contact.cardlabel": "Email", "contact.send": "Στείλτε email", "contact.note": "Απαντάμε συνήθως μέσα σε λίγες ημέρες.", "contact.follow": "Ακολουθήστε το menemit",
     "footer.imprint": "Impressum", "footer.privacy": "Datenschutz", "footer.rights": "Με την επιφύλαξη παντός δικαιώματος.",
-    "lb.close": "Κλείσιμο", "lb.prev": "Προηγούμενη", "lb.next": "Επόμενη"
+    "lb.close": "Κλείσιμο", "lb.prev": "Προηγούμενη", "lb.next": "Επόμενη",
+    "a11y.skip": "Μετάβαση στο περιεχόμενο", "a11y.nav": "Κύριο μενού", "a11y.langs": "Γλώσσα", "a11y.filters": "Φίλτρα φωτογραφιών",
+    "ph.IMG_5941": "Κανάλι με φωτισμένα δέντρα τη νύχτα, που καθρεφτίζονται στο νερό",
+    "ph.IMG_5062": "Μαξιλάρι από βρύα με ξερά φθινοπωρινά φύλλα και γυμνά κλαδιά",
+    "ph.IMG_4857": "Ίχνη φώτων αυτοκινήτων σε διασταύρωση τη νύχτα, από ψηλά",
+    "ph.IMG_5572": "Μαργαρίτες ανάμεσα σε πράσινα φύλλα τριφυλλιού",
+    "ph.IMG_6055": "Δραματικά σύννεφα και ήλιος που ξεπροβάλλει πάνω από δέντρα",
+    "ph.IMG_5314": "Μεγάλη τοιχογραφία σε πολυκατοικία τη νύχτα, με αντανάκλαση σε λακκούβα",
+    "ph.IMG_5117": "Καφέ μανιτάρια που φυτρώνουν σε κορμό δέντρου",
+    "ph.IMG_5827": "Απογευματινό φως μέσα από κουρτίνα σε τοίχο με διάτρητο πάνελ και ορχιδέα",
+    "ph.IMG_5269": "Ρίζες δέντρου με βρύα δίπλα σε μικρό ποτάμι το φθινόπωρο",
+    "ph.IMG_5875": "Τοξωτή γέφυρα πάνω από ποτάμι τη νύχτα, με φώτα στο νερό",
+    "ph.IMG_5568": "Χέρι που κρατά μαργαρίτες",
+    "ph.IMG_5687": "Μικρό μανιτάρι ανάμεσα σε κίτρινα φθινοπωρινά φύλλα"
   },
   en: {
     "meta.title": "menemit · The art of the five senses",
@@ -77,7 +90,20 @@ window.I18N = {
     "contact.lead": "For readers, bookshops, collaborations or photo licensing.",
     "contact.cardlabel": "Email", "contact.send": "Send an email", "contact.note": "We usually reply within a few days.", "contact.follow": "Follow menemit",
     "footer.imprint": "Imprint", "footer.privacy": "Privacy", "footer.rights": "All rights reserved.",
-    "lb.close": "Close", "lb.prev": "Previous", "lb.next": "Next"
+    "lb.close": "Close", "lb.prev": "Previous", "lb.next": "Next",
+    "a11y.skip": "Skip to content", "a11y.nav": "Main menu", "a11y.langs": "Language", "a11y.filters": "Photo filters",
+    "ph.IMG_5941": "Canal lined with illuminated trees at night, reflected in the water",
+    "ph.IMG_5062": "Cushion of moss with dry autumn leaves and bare twigs",
+    "ph.IMG_4857": "Car light trails across a road junction at night, seen from above",
+    "ph.IMG_5572": "Daisies among green clover leaves",
+    "ph.IMG_6055": "Dramatic clouds with the sun breaking through above a tree line",
+    "ph.IMG_5314": "Large mural on an apartment block at night, reflected in a puddle",
+    "ph.IMG_5117": "Brown mushrooms growing on a tree trunk",
+    "ph.IMG_5827": "Evening light through a curtain onto a pegboard wall with an orchid",
+    "ph.IMG_5269": "Moss-covered tree roots beside a small river in autumn",
+    "ph.IMG_5875": "Arched bridge over a river at night, its lights reflected in the water",
+    "ph.IMG_5568": "Hand holding freshly picked daisies",
+    "ph.IMG_5687": "Small mushroom among yellow autumn leaves"
   },
   de: {
     "meta.title": "menemit · Die Kunst der fünf Sinne",
@@ -117,7 +143,20 @@ window.I18N = {
     "contact.lead": "Für Leserinnen und Leser, Buchhandlungen, Kooperationen oder Bildlizenzen.",
     "contact.cardlabel": "E-Mail", "contact.send": "E-Mail schreiben", "contact.note": "Wir antworten in der Regel innerhalb weniger Tage.", "contact.follow": "menemit folgen",
     "footer.imprint": "Impressum", "footer.privacy": "Datenschutz", "footer.rights": "Alle Rechte vorbehalten.",
-    "lb.close": "Schließen", "lb.prev": "Zurück", "lb.next": "Weiter"
+    "lb.close": "Schließen", "lb.prev": "Zurück", "lb.next": "Weiter",
+    "a11y.skip": "Zum Inhalt springen", "a11y.nav": "Hauptmenü", "a11y.langs": "Sprache", "a11y.filters": "Fotofilter",
+    "ph.IMG_5941": "Kanal mit beleuchteten Bäumen bei Nacht, die sich im Wasser spiegeln",
+    "ph.IMG_5062": "Mooskissen mit trockenem Herbstlaub und kahlen Zweigen",
+    "ph.IMG_4857": "Lichtspuren von Autos auf einer Kreuzung bei Nacht, von oben",
+    "ph.IMG_5572": "Gänseblümchen zwischen grünen Kleeblättern",
+    "ph.IMG_6055": "Dramatische Wolken, durch die über einer Baumreihe die Sonne bricht",
+    "ph.IMG_5314": "Großes Wandbild an einem Wohnhaus bei Nacht, gespiegelt in einer Pfütze",
+    "ph.IMG_5117": "Braune Pilze an einem Baumstamm",
+    "ph.IMG_5827": "Abendlicht durch einen Vorhang auf eine Lochwand mit Orchidee",
+    "ph.IMG_5269": "Bemooste Baumwurzeln an einem kleinen Fluss im Herbst",
+    "ph.IMG_5875": "Bogenbrücke über einem Fluss bei Nacht, Lichter spiegeln sich im Wasser",
+    "ph.IMG_5568": "Hand mit frisch gepflückten Gänseblümchen",
+    "ph.IMG_5687": "Kleiner Pilz zwischen gelbem Herbstlaub"
   },
   es: {
     "meta.title": "menemit · El arte de los cinco sentidos",
@@ -157,6 +196,19 @@ window.I18N = {
     "contact.lead": "Para lectores, librerías, colaboraciones o licencias de fotografías.",
     "contact.cardlabel": "Correo", "contact.send": "Enviar un correo", "contact.note": "Solemos responder en pocos días.", "contact.follow": "Sigue a menemit",
     "footer.imprint": "Aviso legal", "footer.privacy": "Privacidad", "footer.rights": "Todos los derechos reservados.",
-    "lb.close": "Cerrar", "lb.prev": "Anterior", "lb.next": "Siguiente"
+    "lb.close": "Cerrar", "lb.prev": "Anterior", "lb.next": "Siguiente",
+    "a11y.skip": "Saltar al contenido", "a11y.nav": "Menú principal", "a11y.langs": "Idioma", "a11y.filters": "Filtros de fotos",
+    "ph.IMG_5941": "Canal bordeado de árboles iluminados de noche, reflejados en el agua",
+    "ph.IMG_5062": "Cojín de musgo con hojas secas de otoño y ramas desnudas",
+    "ph.IMG_4857": "Estelas de luz de coches en un cruce de noche, vistas desde arriba",
+    "ph.IMG_5572": "Margaritas entre hojas verdes de trébol",
+    "ph.IMG_6055": "Nubes dramáticas con el sol asomando sobre una hilera de árboles",
+    "ph.IMG_5314": "Gran mural en un edificio de viviendas de noche, reflejado en un charco",
+    "ph.IMG_5117": "Setas marrones creciendo en un tronco de árbol",
+    "ph.IMG_5827": "Luz de la tarde a través de una cortina sobre un panel perforado con una orquídea",
+    "ph.IMG_5269": "Raíces de árbol cubiertas de musgo junto a un pequeño río en otoño",
+    "ph.IMG_5875": "Puente en arco sobre un río de noche, con luces reflejadas en el agua",
+    "ph.IMG_5568": "Mano que sostiene margaritas recién cortadas",
+    "ph.IMG_5687": "Pequeña seta entre hojas amarillas de otoño"
   }
 };

@@ -46,7 +46,7 @@
     img.src = BASE + d.img; img.alt = d.title;
     const au = book.querySelector(".author"); if (au) au.textContent = (e === "el" ? "Μενέλαος Μητσάκης" : "Menelaos Mitsakis") + " · menemit";
     book.querySelector(".editions").innerHTML = Object.entries(data).map(([k, v]) =>
-      `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
+      `<button type="button" aria-pressed="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
     const s = SPEC[lang];
     book.querySelector(".specs").innerHTML =
       `<div><dt>${s[0]}</dt><dd>${d.label}</dd></div><div><dt>${s[1]}</dt><dd>${d.pages}</dd></div>` +
@@ -66,17 +66,17 @@
   // Gallery
   const grid = document.getElementById("grid");
   grid.innerHTML = PHOTOS.map(([n, c], i) =>
-    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("photo.kicker")} · ${t("photo." + c)} · menemit"></button>`).join("");
+    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("ph." + n) || t("photo.kicker") + " · " + t("photo." + c)}"></button>`).join("");
   document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
     grid.querySelectorAll(".tile").forEach(tile => tile.hidden = !(b.dataset.f === "all" || tile.dataset.cat === b.dataset.f));
   }));
 
   const box = document.getElementById("lb"), bimg = box.querySelector("img");
-  let cur = 0;
+  let cur = 0, opener = null;
   const visible = () => [...grid.querySelectorAll(".tile:not([hidden])")].map(x => +x.dataset.i);
-  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; box.hidden = false; document.body.style.overflow = "hidden"; };
-  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; bimg.alt = t("ph." + PHOTOS[i][0]); if (box.hidden) opener = document.activeElement; box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; if (opener && opener.focus) opener.focus(); };
   const step = (d) => { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
   grid.addEventListener("click", e => { const tl = e.target.closest(".tile"); if (tl) show(+tl.dataset.i); });
   box.querySelector(".lb-close").onclick = close;
@@ -85,6 +85,7 @@
   box.addEventListener("click", e => { if (e.target === box) close(); });
   document.addEventListener("keydown", e => {
     if (box.hidden) return;
+    if (e.key === "Tab") { const f = [...box.querySelectorAll("button")]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
     if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
   });
 

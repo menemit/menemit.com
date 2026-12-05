@@ -28,16 +28,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314120f'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23d9a55b' text-anchor='middle'>m</text></svg>">
 </head>
 <body>
-<a class="skip" href="#main">Skip</a>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip</a>
 <header class="topbar" id="top">
   <a class="brand" href="#top" aria-label="menemit">menemit<span>·</span></a>
-  <nav class="nav" aria-label="Main">
+  <nav class="nav" data-i18n-aria="a11y.nav">
     <a href="#books" data-i18n="nav.books">Βιβλία</a>
     <a href="#photo" data-i18n="nav.photo">Φωτογραφία</a>
     <a href="#about" data-i18n="nav.about">Η ιδέα</a>
     <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
   </nav>
-  <div class="langs" role="group" aria-label="Language">
+  <div class="langs" role="group" data-i18n-aria="a11y.langs">
     <a data-lang="el" hreflang="el" href="{{HREF_el}}">ΕΛ</a><a data-lang="en" hreflang="en" href="{{HREF_en}}">EN</a><a data-lang="de" hreflang="de" href="{{HREF_de}}">DE</a><a data-lang="es" hreflang="es" href="{{HREF_es}}">ES</a>
   </div>
 </header>
@@ -74,7 +74,7 @@
         <p data-i18n="amara.blurb"></p>
         <p class="note" data-i18n="amara.note"></p>
         <p class="ed-label" data-i18n="book.editions"></p>
-        <div class="editions" role="tablist"></div>
+        <div class="editions" role="group" data-i18n-aria="book.editions"></div>
         <dl class="specs"></dl>
         <div class="buy"></div>
       </div>
@@ -89,7 +89,7 @@
         <p data-i18n="calm.blurb"></p>
         <p class="note" data-i18n="calm.note"></p>
         <p class="ed-label" data-i18n="book.editions"></p>
-        <div class="editions" role="tablist"></div>
+        <div class="editions" role="group" data-i18n-aria="book.editions"></div>
         <dl class="specs"></dl>
         <div class="buy"></div>
       </div>
@@ -104,7 +104,7 @@
       <h2 data-i18n="photo.title"></h2>
       <p class="sec-lead" data-i18n="photo.lead"></p>
     </header>
-    <div class="filters" role="group">
+    <div class="filters" role="group" data-i18n-aria="a11y.filters">
       <button class="on" data-f="all" data-i18n="photo.all"></button>
       <button data-f="nature" data-i18n="photo.nature"></button>
       <button data-f="night" data-i18n="photo.night"></button>
@@ -152,7 +152,7 @@
   </div>
 </footer>
 
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true">
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" data-i18n-aria="photo.kicker">
   <button class="lb-close" data-i18n-aria="lb.close">×</button>
   <button class="lb-prev" data-i18n-aria="lb.prev">‹</button>
   <img alt="">
