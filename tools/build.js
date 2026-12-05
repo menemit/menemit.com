@@ -14,10 +14,10 @@ const AUTHOR = { el: "Μενέλαος Μητσάκης", en: "Menelaos Mitsakis
 const BYLINE = l => `${AUTHOR[l]} · menemit`;
 
 const DESC = {
-  el: "menemit: βιβλία και φωτογραφία του Μενέλαου Μητσάκη (Menelaos Mitsakis): το cozy μυστήριο «Ποιος σκότωσε το πανηγύρι;» και ο πρακτικός οδηγός «Ήρεμος υπό Πίεση», σε ελληνικά, αγγλικά, γερμανικά και ισπανικά.",
-  en: "menemit: books and photography by Menelaos Mitsakis: the cozy mystery “Who Killed the Festival?” and the practical guide “Calm Under Pressure”, in Greek, English, German and Spanish.",
-  de: "menemit: Bücher und Fotografie von Menelaos Mitsakis: der Cozy-Krimi „Wer hat das Fest auf dem Gewissen?“ und der Ratgeber „Ruhe unter Druck“ – auf Griechisch, Englisch, Deutsch und Spanisch.",
-  es: "menemit: libros y fotografía de Menelaos Mitsakis: el misterio acogedor «¿Quién mató la fiesta?» y la guía práctica «Calma bajo presión», en griego, inglés, alemán y español."
+  el: "Βιβλία και φωτογραφία του Μενέλαου Μητσάκη (menemit): το cozy μυστήριο «Ποιος σκότωσε το πανηγύρι;» και ο οδηγός «Ήρεμος υπό Πίεση», σε 4 γλώσσες.",
+  en: "Books and photography by Menelaos Mitsakis (menemit): the cozy mystery “Who Killed the Festival?” and the guide “Calm Under Pressure”, in four languages.",
+  de: "Bücher und Fotografie von Menelaos Mitsakis (menemit): der Cozy-Krimi „Wer hat das Fest auf dem Gewissen?“ und der Ratgeber „Ruhe unter Druck“.",
+  es: "Libros y fotografía de Menelaos Mitsakis (menemit): el misterio acogedor «¿Quién mató la fiesta?» y la guía «Calma bajo presión», en cuatro idiomas."
 };
 const TITLE = {
   el: "menemit · Μενέλαος Μητσάκης · Βιβλία & φωτογραφία",
