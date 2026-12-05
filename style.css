@@ -154,3 +154,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .mail a:hover{border-color:var(--gold2)}
 .legal a{color:var(--gold2)}
 .books .btn.alt{border:1px solid #c89a5a;color:#5a3c14}.books .btn.alt:hover{border-color:#8a5a1c;background:rgba(200,154,90,.12)}
+
+.social{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid rgba(217,165,91,.2);width:100%}
+.social-links{display:flex;flex-wrap:wrap;gap:18px}
+.social-links a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(232,191,128,.4);font-size:15px}
+.social-links a:hover{border-color:var(--gold2)}

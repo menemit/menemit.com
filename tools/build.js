@@ -53,7 +53,7 @@ function jsonld(lang) {
     { "@type": "WebSite", "@id": SITE + "#site", url: SITE, name: "menemit", alternateName: I18N.el["meta.title"], inLanguage: LANGS },
     { "@type": "Person", "@id": SITE + "#author", name: "Menelaos Mitsakis", alternateName: ["menemit", "Μενέλαος Μητσάκης"], url: SITE,
       email: "mailto:menemit@gmail.com", jobTitle: "Author & photographer",
-      sameAs: ["https://www.amazon.com/author/menemit", "https://www.amazon.de/-/en/Menelaos-Mitsakis/e/B0HR27TZ4B"] }
+      sameAs: ["https://www.pinterest.com/menemit/", "https://www.amazon.com/author/menemit", "https://www.amazon.de/-/en/Menelaos-Mitsakis/e/B0HR27TZ4B"] }
   ];
   for (const b of BOOKS) {
     const main = b.ed[lang] || b.ed.el;

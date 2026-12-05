@@ -35,7 +35,7 @@ window.I18N = {
     "about.s5": "Αφή: βιβλία τυπωμένα σε χαρτί",
     "contact.kicker": "Επικοινωνία", "contact.title": "Γράψτε μας",
     "contact.lead": "Για αναγνώστες, βιβλιοπωλεία, συνεργασίες ή χρήση φωτογραφιών.",
-    "contact.cardlabel": "Email", "contact.send": "Στείλτε email", "contact.note": "Απαντάμε συνήθως μέσα σε λίγες ημέρες.",
+    "contact.cardlabel": "Email", "contact.send": "Στείλτε email", "contact.note": "Απαντάμε συνήθως μέσα σε λίγες ημέρες.", "contact.follow": "Ακολουθήστε το menemit",
     "footer.imprint": "Impressum", "footer.privacy": "Datenschutz", "footer.rights": "Με την επιφύλαξη παντός δικαιώματος.",
     "lb.close": "Κλείσιμο", "lb.prev": "Προηγούμενη", "lb.next": "Επόμενη"
   },
@@ -75,7 +75,7 @@ window.I18N = {
     "about.s5": "Touch: books printed on paper",
     "contact.kicker": "Contact", "contact.title": "Write to us",
     "contact.lead": "For readers, bookshops, collaborations or photo licensing.",
-    "contact.cardlabel": "Email", "contact.send": "Send an email", "contact.note": "We usually reply within a few days.",
+    "contact.cardlabel": "Email", "contact.send": "Send an email", "contact.note": "We usually reply within a few days.", "contact.follow": "Follow menemit",
     "footer.imprint": "Imprint", "footer.privacy": "Privacy", "footer.rights": "All rights reserved.",
     "lb.close": "Close", "lb.prev": "Previous", "lb.next": "Next"
   },
@@ -115,7 +115,7 @@ window.I18N = {
     "about.s5": "Fühlen: Bücher auf Papier gedruckt",
     "contact.kicker": "Kontakt", "contact.title": "Schreiben Sie uns",
     "contact.lead": "Für Leserinnen und Leser, Buchhandlungen, Kooperationen oder Bildlizenzen.",
-    "contact.cardlabel": "E-Mail", "contact.send": "E-Mail schreiben", "contact.note": "Wir antworten in der Regel innerhalb weniger Tage.",
+    "contact.cardlabel": "E-Mail", "contact.send": "E-Mail schreiben", "contact.note": "Wir antworten in der Regel innerhalb weniger Tage.", "contact.follow": "menemit folgen",
     "footer.imprint": "Impressum", "footer.privacy": "Datenschutz", "footer.rights": "Alle Rechte vorbehalten.",
     "lb.close": "Schließen", "lb.prev": "Zurück", "lb.next": "Weiter"
   },
@@ -155,7 +155,7 @@ window.I18N = {
     "about.s5": "Tacto: libros impresos en papel",
     "contact.kicker": "Contacto", "contact.title": "Escríbanos",
     "contact.lead": "Para lectores, librerías, colaboraciones o licencias de fotografías.",
-    "contact.cardlabel": "Correo", "contact.send": "Enviar un correo", "contact.note": "Solemos responder en pocos días.",
+    "contact.cardlabel": "Correo", "contact.send": "Enviar un correo", "contact.note": "Solemos responder en pocos días.", "contact.follow": "Sigue a menemit",
     "footer.imprint": "Aviso legal", "footer.privacy": "Privacidad", "footer.rights": "Todos los derechos reservados.",
     "lb.close": "Cerrar", "lb.prev": "Anterior", "lb.next": "Siguiente"
   }
