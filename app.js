@@ -66,7 +66,7 @@
   // Gallery
   const grid = document.getElementById("grid");
   grid.innerHTML = PHOTOS.map(([n, c], i) =>
-    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("photo.kicker")} · ${t("photo." + c)} · menemit"></button>`).join("");
+    `<button class="tile ${n === "IMG_5314" ? "tall" : ""}" data-cat="${c}" data-i="${i}"><img decoding="async" width="${n === "IMG_5314" ? 700 : 700}" height="${n === "IMG_5314" ? 1050 : 466}" src="${BASE}img/ph/${n}-s.jpg" loading="lazy" alt="${t("ph." + n) || t("photo.kicker") + " · " + t("photo." + c)}"></button>`).join("");
   document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
     grid.querySelectorAll(".tile").forEach(tile => tile.hidden = !(b.dataset.f === "all" || tile.dataset.cat === b.dataset.f));
@@ -75,7 +75,7 @@
   const box = document.getElementById("lb"), bimg = box.querySelector("img");
   let cur = 0;
   const visible = () => [...grid.querySelectorAll(".tile:not([hidden])")].map(x => +x.dataset.i);
-  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; box.hidden = false; document.body.style.overflow = "hidden"; };
+  const show = (i) => { cur = i; bimg.src = `${BASE}img/ph/${PHOTOS[i][0]}.jpg`; bimg.alt = t("ph." + PHOTOS[i][0]); box.hidden = false; document.body.style.overflow = "hidden"; };
   const close = () => { box.hidden = true; document.body.style.overflow = ""; };
   const step = (d) => { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
   grid.addEventListener("click", e => { const tl = e.target.closest(".tile"); if (tl) show(+tl.dataset.i); });
