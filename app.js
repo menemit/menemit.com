@@ -46,7 +46,7 @@
     img.src = BASE + d.img; img.alt = d.title;
     const au = book.querySelector(".author"); if (au) au.textContent = (e === "el" ? "Μενέλαος Μητσάκης" : "Menelaos Mitsakis") + " · menemit";
     book.querySelector(".editions").innerHTML = Object.entries(data).map(([k, v]) =>
-      `<button role="tab" aria-selected="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
+      `<button type="button" aria-pressed="${k === e}" data-ed="${k}">${v.label}</button>`).join("");
     const s = SPEC[lang];
     book.querySelector(".specs").innerHTML =
       `<div><dt>${s[0]}</dt><dd>${d.label}</dd></div><div><dt>${s[1]}</dt><dd>${d.pages}</dd></div>` +

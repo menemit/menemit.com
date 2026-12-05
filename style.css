@@ -68,7 +68,7 @@ h2{font:400 clamp(34px,4.2vw,56px)/1.1 var(--serif)}
 .ed-label{margin-top:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6b6053}
 .editions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .editions button,.editions span{border:1px solid #cdbfa9;padding:7px 14px;border-radius:999px;font-size:14px}
-.editions button[aria-selected="true"]{background:#1d1915;color:var(--paper);border-color:#1d1915}
+.editions button[aria-pressed="true"]{background:#1d1915;color:var(--paper);border-color:#1d1915}
 .editions button:hover{border-color:#1d1915}
 .specs{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
 .specs dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6053}
