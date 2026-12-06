@@ -1,6 +1,6 @@
 (function () {
   const PHOTOS = [
-    ["IMG_5941", "night"], ["IMG_5062", "nature"], ["IMG_4857", "night"], ["IMG_5572", "nature"],
+    ["IMG_5941", "night"], ["dragonfly", "nature"], ["IMG_5062", "nature"], ["IMG_4857", "night"], ["IMG_5572", "nature"],
     ["IMG_6055", "light"], ["IMG_5314", "night"], ["IMG_5117", "nature"], ["IMG_5827", "light"],
     ["IMG_5269", "nature"], ["IMG_5875", "night"], ["IMG_5568", "nature"], ["IMG_5687", "nature"]
   ];
