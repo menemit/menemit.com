@@ -8,7 +8,7 @@
     el: { img: "img/amara-gr.jpg", label: "Ελληνικά", title: "Ποιος σκότωσε το πανηγύρι;", pages: 350, isbn: "—", apple: "https://books.apple.com/book/id6841710032" },
     en: { img: "img/amara-en.jpg", label: "English", title: "Who Killed the Festival?", pages: 338, isbn: "979-8-14631-425-9", asin: "B0HQGD93S8" },
     de: { img: "img/amara-de.jpg", label: "Deutsch", title: "Wer hat das Fest auf dem Gewissen?", pages: 364, isbn: "979-8-14651-099-6", asin: "B0HQNLBHKX" },
-    es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "979-8-14881-140-4" }
+    es: { img: "img/amara-es.jpg", label: "Español", title: "¿Quién mató la fiesta?", pages: 343, isbn: "979-8-14881-140-4", asin: "B0HTWKGDD1" }
   };
   const CALM = {
     el: { img: "img/calm-gr.jpg", label: "Ελληνικά", title: "Ήρεμος υπό Πίεση", pages: 70, isbn: "—", apple: "https://books.apple.com/book/id6843169562" },

@@ -31,18 +31,18 @@ const BOOKS = [
     id: "amara", genre: "Cozy mystery", series: { el: "Τα μυστήρια της Αμάρας", en: "The Amara Mysteries", de: "Die Amara-Krimis", es: "Los misterios de Amara" },
     ed: {
       el: { title: "Ποιος σκότωσε το πανηγύρι;", img: "img/amara-gr.jpg", pages: 350, ebook: "https://books.apple.com/book/id6841710032" },
-      en: { title: "Who Killed the Festival?", img: "img/amara-en.jpg", pages: 338, isbn: "9798146314259", ebook: "https://www.amazon.com/dp/B0HQGD93S8" },
-      de: { title: "Wer hat das Fest auf dem Gewissen?", img: "img/amara-de.jpg", pages: 364, isbn: "9798146510996", ebook: "https://www.amazon.de/dp/B0HQNLBHKX" },
-      es: { title: "¿Quién mató la fiesta?", img: "img/amara-es.jpg", pages: 343, isbn: "9798148811404" }
+      en: { title: "Who Killed the Festival?", img: "img/amara-en.jpg", pages: 338, isbn: "9798146314259", ebook: "https://www.amazon.com/dp/B0HQGD93S8", paper: "https://www.amazon.com/dp/B0HT2XYG86" },
+      de: { title: "Wer hat das Fest auf dem Gewissen?", img: "img/amara-de.jpg", pages: 364, isbn: "9798146510996", ebook: "https://www.amazon.de/dp/B0HQNLBHKX", paper: "https://www.amazon.de/dp/B0HT4SMBDT" },
+      es: { title: "¿Quién mató la fiesta?", img: "img/amara-es.jpg", pages: 343, isbn: "9798148811404", ebook: "https://www.amazon.es/dp/B0HTWKGDD1", paper: "https://www.amazon.es/dp/B0HTWMR5R7" }
     }
   },
   {
     id: "calm", genre: "Self-help",
     ed: {
       el: { title: "Ήρεμος υπό Πίεση", img: "img/calm-gr.jpg", pages: 70, ebook: "https://books.apple.com/book/id6843169562" },
-      en: { title: "Calm Under Pressure", img: "img/calm-en.jpg", pages: 78, ebook: "https://www.amazon.com/dp/B0HQYCW56Q" },
-      de: { title: "Ruhe unter Druck", img: "img/calm-de.jpg", pages: 72, ebook: "https://www.amazon.de/dp/B0HQFWLBZM" },
-      es: { title: "Calma bajo presión", img: "img/calm-es.jpg", pages: 68, ebook: "https://www.amazon.es/dp/B0HQFGXNKZ" }
+      en: { title: "Calm Under Pressure", img: "img/calm-en.jpg", pages: 78, ebook: "https://www.amazon.com/dp/B0HQYCW56Q", paper: "https://www.amazon.com/dp/B0HQYP7WQX" },
+      de: { title: "Ruhe unter Druck", img: "img/calm-de.jpg", pages: 72, ebook: "https://www.amazon.de/dp/B0HQFWLBZM", paper: "https://www.amazon.de/dp/B0HQF9TQFG" },
+      es: { title: "Calma bajo presión", img: "img/calm-es.jpg", pages: 68, ebook: "https://www.amazon.es/dp/B0HQFGXNKZ", paper: "https://www.amazon.es/dp/B0HQF5V91Y" }
     }
   }
 ];
@@ -67,7 +67,7 @@ function jsonld(lang) {
     for (const l of LANGS) {
       const e = b.ed[l];
       if (e.ebook) work.workExample.push({ "@type": "Book", name: e.title, inLanguage: l, bookFormat: "https://schema.org/EBook", url: e.ebook, author });
-      if (e.isbn) work.workExample.push({ "@type": "Book", name: e.title, inLanguage: l, bookFormat: "https://schema.org/Paperback", isbn: e.isbn, numberOfPages: e.pages, author });
+      if (e.isbn || e.paper) work.workExample.push(Object.assign({ "@type": "Book", name: e.title, inLanguage: l, bookFormat: "https://schema.org/Paperback", numberOfPages: e.pages, author }, e.isbn ? { isbn: e.isbn } : {}, e.paper ? { url: e.paper } : {}));
     }
     graph.push(work);
   }
