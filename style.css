@@ -123,7 +123,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 
 /* legal page */
 .legal{padding:140px 0 100px;max-width:760px}
-.legal h1{font-size:clamp(38px,5vw,60px);max-width:none}
+.legal h1,.legal h2.legal-title{font-size:clamp(38px,5vw,60px);max-width:none}
 .legal h2{font-size:28px;margin:44px 0 12px}
 .legal p,.legal li{color:#cfc6b8;margin-top:10px}
 .legal ul{padding-left:20px}
