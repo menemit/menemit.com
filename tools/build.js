@@ -53,7 +53,7 @@ function jsonld(lang) {
     { "@type": "WebSite", "@id": SITE + "#site", url: SITE, name: "menemit", alternateName: I18N.el["meta.title"], inLanguage: LANGS },
     { "@type": "Person", "@id": SITE + "#author", name: "Menelaos Mitsakis", alternateName: ["menemit", "Μενέλαος Μητσάκης"], url: SITE,
       email: "mailto:menemit@gmail.com", jobTitle: "Author & photographer",
-      sameAs: ["https://www.instagram.com/menemit.co/", "https://www.pinterest.com/menemit/", "https://www.tiktok.com/@menemit", "https://www.amazon.com/author/menemit", "https://www.amazon.de/-/en/Menelaos-Mitsakis/e/B0HR27TZ4B"] }
+      sameAs: ["https://www.instagram.com/menemit.co/", "https://www.pinterest.com/menemit/", "https://www.tiktok.com/@menemit", "https://www.amazon.com/author/menemit", "https://www.etsy.com/shop/Menemit", "https://www.amazon.de/-/en/Menelaos-Mitsakis/e/B0HR27TZ4B"] }
   ];
   for (const b of BOOKS) {
     const main = b.ed[lang] || b.ed.el;
@@ -112,6 +112,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
     (m, open, tag, key, inner, close) => open + esc(t(key)).replace(/&quot;/g, '"') + close);
   html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
     (m, open, tag, key, inner, close) => open + t(key) + close);
+  html = html.replace(/(<img\b[^>]*?)\bsrc="[^"]*"([^>]*\bdata-i18n-src="([^"]+)")/g, (m, a, b, key) => `${a}src="${up}${t(key)}"${b}`);
   html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n-aria="([^"]+)")/g, (m, a, tag, key) => `${a} aria-label="${esc(t(key))}"`);
   // Book covers, alt text and author name for this language
   for (const b of BOOKS) {
