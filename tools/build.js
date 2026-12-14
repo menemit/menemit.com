@@ -86,6 +86,7 @@ for (const lang of LANGS) {
   const head = `<title>${esc(TITLE[lang])}</title>
 <meta name="description" content="${esc(DESC[lang])}">
 <meta name="author" content="${AUTHOR[lang]} (menemit)">
+<meta name="p:domain_verify" content="49e361770f804b7d311d5cc8a9b6c9ab">
 <link rel="canonical" href="${url}">
 ${alts}
 <meta property="og:type" content="website">
