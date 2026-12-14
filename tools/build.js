@@ -113,6 +113,7 @@ ${LANGS.filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" c
     (m, open, tag, key, inner, close) => open + esc(t(key)).replace(/&quot;/g, '"') + close);
   html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
     (m, open, tag, key, inner, close) => open + t(key) + close);
+  html = html.replace(/(<a\b[^>]*?)\bhref="[^"]*"([^>]*\bdata-i18n-href="([^"]+)")/g, (m, a, b, key) => `${a}href="${t(key)}"${b}`);
   html = html.replace(/(<img\b[^>]*?)\bsrc="[^"]*"([^>]*\bdata-i18n-src="([^"]+)")/g, (m, a, b, key) => `${a}src="${up}${t(key)}"${b}`);
   html = html.replace(/(<(\w+)\b[^>]*\bdata-i18n-aria="([^"]+)")/g, (m, a, tag, key) => `${a} aria-label="${esc(t(key))}"`);
   // Book covers, alt text and author name for this language
