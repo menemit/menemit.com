@@ -30,7 +30,7 @@ const BOOKS = [
   {
     id: "amara", genre: "Cozy mystery", series: { el: "Τα μυστήρια της Αμάρας", en: "The Amara Mysteries", de: "Die Amara-Krimis", es: "Los misterios de Amara" },
     ed: {
-      el: { title: "Ποιος σκότωσε το πανηγύρι;", img: "img/amara-gr.jpg", pages: 350, ebook: "https://books.apple.com/book/id6841710032" },
+      el: { title: "Ποιος σκότωσε το πανηγύρι;", img: "img/amara-gr.jpg", pages: 350, ebook: "https://books.apple.com/book/id6841710032", kobo: "https://www.kobo.com/de/en/ebook/Vz2rB2IuDTKDIWAzDnjwOw" },
       en: { title: "Who Killed the Festival?", img: "img/amara-en.jpg", pages: 338, isbn: "9798146314259", ebook: "https://www.amazon.com/dp/B0HQGD93S8", paper: "https://www.amazon.com/dp/B0HT2XYG86" },
       de: { title: "Wer hat das Fest auf dem Gewissen?", img: "img/amara-de.jpg", pages: 364, isbn: "9798146510996", ebook: "https://www.amazon.de/dp/B0HQNLBHKX", paper: "https://www.amazon.de/dp/B0HT4SMBDT" },
       es: { title: "¿Quién mató la fiesta?", img: "img/amara-es.jpg", pages: 343, isbn: "9798148811404", ebook: "https://www.amazon.es/dp/B0HTWKGDD1", paper: "https://www.amazon.es/dp/B0HTWMR5R7" }
@@ -66,7 +66,7 @@ function jsonld(lang) {
     if (b.series) work.isPartOf = { "@type": "BookSeries", name: b.series[lang] || b.series.en };
     for (const l of LANGS) {
       const e = b.ed[l];
-      if (e.ebook) work.workExample.push({ "@type": "Book", name: e.title, inLanguage: l, bookFormat: "https://schema.org/EBook", url: e.ebook, author });
+      if (e.ebook) work.workExample.push(Object.assign({ "@type": "Book", name: e.title, inLanguage: l, bookFormat: "https://schema.org/EBook", url: e.ebook, author }, e.kobo ? { sameAs: [e.kobo] } : {}));
       if (e.isbn || e.paper) work.workExample.push(Object.assign({ "@type": "Book", name: e.title, inLanguage: l, bookFormat: "https://schema.org/Paperback", numberOfPages: e.pages, author }, e.isbn ? { isbn: e.isbn } : {}, e.paper ? { url: e.paper } : {}));
     }
     graph.push(work);

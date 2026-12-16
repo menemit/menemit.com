@@ -168,4 +168,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .planner-txt strong{font-family:var(--serif);font-size:20px;font-weight:500}
 .planner-sub{font-size:13px;color:#6b6053}
 .planner-cta{margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a5a1c}
+.readers{display:flex;justify-content:center;margin-top:48px}
+.readers .planner{margin-top:0}
 .planner-cta::after{content:" →"}
